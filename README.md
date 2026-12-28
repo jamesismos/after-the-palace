@@ -21,7 +21,7 @@ Após a queda do regime, a pessoa jogadora administra um governo provisório. A 
 
 ## Jogar
 
-O protótipo roda diretamente no navegador. A cada rodada, escolha como a rede vai agir e acompanhe apoio civil, recursos, exposição e sucessão de liderança.
+Abra o protótipo em [after-the-palace.vercel.app](https://after-the-palace.vercel.app). A cada rodada, escolha como a rede vai agir e acompanhe apoio civil, recursos, exposição e sucessão de liderança.
 
 ## Estado atual
 
