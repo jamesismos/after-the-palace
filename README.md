@@ -3,30 +3,34 @@
 > [!IMPORTANT]
 > **Referência de Desenvolvimento**: Este projeto segue as diretrizes, padrões de segurança, UX e governança definidos em [JAMESYSTEM Development Standards](https://jamesystem-development-standards.vercel.app/).
 
-Jogo ficcional de estratégia, sobrevivência e liderança. Em uma república inventada que caiu sob uma ditadura, a pessoa jogadora organiza uma rede de resistência, administra confiança, recursos escassos e sucessão de comando. O objetivo é encerrar o regime e devolver o poder a instituições civis legítimas.
+Jogo ficcional de estratégia e paranoia. Um país inventado virou ditadura e você lidera a resistência. Dá para invadir o palácio na primeira noite, com 1% de chance. O jogo inteiro é fazer esse número subir sem morrer, sem ser achado e sem confiar na pessoa errada.
 
 O projeto não retrata nem ensina ações reais contra pessoas, governos ou infraestrutura. Conflitos são abstraídos em sistemas narrativos e decisões de jogo, sem procedimentos reproduzíveis.
 
 ## A fantasia central
 
-- Começar frágil: uma liderança isolada, poucos contatos e nenhuma garantia de sobrevivência.
-- Construir uma organização: recrutar, delegar, dividir recursos e enfrentar lealdades incertas.
-- Permanecer em movimento: uma força de perseguição adaptativa torna esconderijos, rotas e aliados temporários.
-- Aceitar consequências: morte permanente do líder; a segunda pessoa no comando pode assumir, levando consigo os vínculos e decisões anteriores.
-- Vencer sem repetir o regime: a campanha termina na transição, não numa coroação pessoal.
+- **Invasão sempre disponível:** o botão mostra a chance e de onde vem cada ponto dela.
+- **Golpes com risco:** carro-forte, água, arsenal, sabotagem, atentado. Quem vai pode voltar ferido, ser preso ou morrer.
+- **O Perdigueiro:** anda pelo mapa atrás das pistas que o grupo deixa e aprende os golpes repetidos.
+- **O traidor:** sorteado a cada partida. Só deixa indícios, e inocentes também parecem suspeitos.
+- **Sucessão:** se quem lidera cai, o vice assume e muda as regras do grupo. Se o vice for o traidor, acabou.
 
-## DLC: Depois da Queda
+## DLC (ainda não feito)
 
-Após a queda do regime, a pessoa jogadora administra um governo provisório. A mesma rede que ajudou a vencer agora cobra decisões: justiça de transição, eleições, reconstrução, imprensa, segurança pública e limites do próprio poder. Antigos aliados podem virar oposição — inclusive com métodos parecidos aos usados na campanha principal.
+Você é o presidente. Uma nova resistência tenta derrubar você, com as táticas que você usou para vencer.
 
 ## Jogar
 
-Abra o protótipo em [after-the-palace.vercel.app](https://after-the-palace.vercel.app). A cada rodada, escolha como a rede vai agir e acompanhe apoio civil, recursos, exposição e sucessão de liderança.
+Abra o protótipo em [after-the-palace.vercel.app](https://after-the-palace.vercel.app). Sem instalação e sem dependências.
+
+## Código
+
+- `regras.js`: todas as regras, sem tela. Roda no navegador e no Node.
+- `game.js`: desenha a tela e escuta os cliques.
+- `testes/`: `node --test testes/regras.test.js` valida as regras; `node testes/simulacao.js` joga milhares de partidas e mostra o equilíbrio.
 
 ## Estado atual
 
-Fase 1 concluída: conceito, limites de escopo e primeiro recorte jogável definidos.
-
-Fase 2 iniciada: protótipo web estático, sem backend e sem dependências, pronto para publicação na Vercel. Ainda não há monetização nem anúncios.
+Campanha principal jogável do começo ao fim. O DLC ainda não começou.
 
 Veja [o conceito](docs/CONCEITO_DO_JOGO.md) e [o roadmap](docs/ROADMAP.md).

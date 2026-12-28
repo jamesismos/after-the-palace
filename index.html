@@ -2,10 +2,10 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="After the Palace: um protótipo de estratégia narrativa sobre resistência, sucessão e democracia." />
-    <meta name="theme-color" content="#111316" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>After the Palace</title>
+    <meta name="description" content="Lidere a resistência contra uma ditadura fictícia. Assalte, recrute, desconfie e tente invadir o palácio. Se você morrer, o vice assume." />
+    <meta name="theme-color" content="#5a1322" />
     <link rel="stylesheet" href="styles.css" />
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -13,46 +13,48 @@
     <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
-    <main class="jogo" aria-live="polite">
-      <header class="cabecalho">
-        <p class="rotulo">Protótipo jogável · campanha 01</p>
+    <main>
+      <header class="topo">
         <h1>After the Palace</h1>
-        <p class="subtitulo">A queda é só o começo. A pergunta é o que a sua rede faz com o poder.</p>
+        <p id="noite"></p>
+        <dl id="recursos"></dl>
       </header>
 
-      <section class="painel status" aria-label="Situação da campanha">
-        <div><span>Apoio civil</span><strong id="apoio">50</strong></div>
-        <div><span>Recursos</span><strong id="recursos">3</strong></div>
-        <div><span>Exposição</span><strong id="exposicao">12</strong></div>
-        <div><span>Dia</span><strong id="dia">1</strong></div>
+      <div class="mesa">
+        <section class="cidade" aria-label="Mapa da cidade">
+          <svg id="mapa" viewBox="0 0 600 440" role="group" aria-label="Bairros"></svg>
+          <button type="button" id="invadir" data-acao="palacio"></button>
+        </section>
+        <section class="papel" id="painel" aria-live="polite"></section>
+      </div>
+
+      <section class="grupo" aria-labelledby="titulo-grupo">
+        <h2 id="titulo-grupo">Seu grupo</h2>
+        <ul id="grupo"></ul>
       </section>
 
-      <section class="grade-principal">
-        <article class="painel narrativa">
-          <p class="rotulo" id="fase">A cidade observa</p>
-          <h2 id="titulo-evento">A primeira reunião</h2>
-          <p id="texto-evento">Uma pequena rede se reúne num antigo cinema. Há pouco recurso, muita esperança e um suspeito silêncio vindo de fora.</p>
-          <p class="consequencia" id="consequencia">Escolha uma ação para definir o tom da campanha.</p>
-        </article>
-
-        <aside class="painel comando">
-          <p class="rotulo">Cadeia de sucessão</p>
-          <ol id="equipe" class="equipe"></ol>
-          <p class="nota">Se a liderança cair, a próxima pessoa assume com suas próprias relações e prioridades.</p>
-        </aside>
+      <section class="base" aria-labelledby="titulo-base">
+        <h2 id="titulo-base">No esconderijo</h2>
+        <div id="base"></div>
       </section>
 
-      <section class="acoes" aria-label="Escolhas da rodada">
-        <button type="button" data-acao="abrigo"><span>Rede de abrigo</span><small>Protege famílias e fortalece vínculos.</small></button>
-        <button type="button" data-acao="provas"><span>Publicar provas</span><small>Expõe abusos, mas amplia o risco.</small></button>
-        <button type="button" data-acao="dialogo"><span>Negociar apoio</span><small>Busca alianças sem promessas vazias.</small></button>
-      </section>
-
-      <footer class="rodape">
-        <button type="button" id="reiniciar" class="secundario">Recomeçar campanha</button>
-        <p>Ficção estratégica. Sem instruções ou táticas do mundo real.</p>
+      <footer>
+        <details>
+          <summary>Como se joga</summary>
+          <ul>
+            <li>Cada noite permite uma coisa: um golpe, seguir alguém, mudar de esconderijo ou ficar quieto. Compras e doações não gastam a noite.</li>
+            <li>Todo golpe deixa pistas no bairro. O Perdigueiro anda até onde há mais pistas. Golpes longe de casa afastam ele de você.</li>
+            <li>Ele aprende. Repetir o mesmo golpe em até cinco noites derruba a sua chance.</li>
+            <li>Alguém pode ser traidor, e as chances na tela não contam com isso. Um indício sozinho não prova nada. Seguir alguém acerta em 80% das vezes.</li>
+            <li>Se quem lidera cair, o vice assume. Se o vice for o traidor, acabou.</li>
+            <li>A partida fica salva neste navegador.</li>
+          </ul>
+        </details>
+        <button type="button" data-acao="recomecar" id="recomecar">Recomeçar partida</button>
+        <p>Ficção. O país, as pessoas e os métodos são inventados.</p>
       </footer>
     </main>
+    <script src="regras.js"></script>
     <script src="game.js"></script>
   </body>
 </html>
