@@ -1,0 +1,19 @@
+# Arquivos locais de estudo e trabalho
+README_DEV.md
+README-DEV.md
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Engines e builds futuros
+.godot/
+.import/
+build/
+dist/
+
+# Registros locais e temporarios
+*.log
+*.tmp
