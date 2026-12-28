@@ -19,8 +19,14 @@ O projeto não retrata nem ensina ações reais contra pessoas, governos ou infr
 
 Após a queda do regime, a pessoa jogadora administra um governo provisório. A mesma rede que ajudou a vencer agora cobra decisões: justiça de transição, eleições, reconstrução, imprensa, segurança pública e limites do próprio poder. Antigos aliados podem virar oposição — inclusive com métodos parecidos aos usados na campanha principal.
 
+## Jogar
+
+O protótipo roda diretamente no navegador. A cada rodada, escolha como a rede vai agir e acompanhe apoio civil, recursos, exposição e sucessão de liderança.
+
 ## Estado atual
 
-Fase 1 concluída: conceito, limites de escopo e primeiro recorte jogável definidos. Ainda não há engine, código, monetização nem página pública.
+Fase 1 concluída: conceito, limites de escopo e primeiro recorte jogável definidos.
+
+Fase 2 iniciada: protótipo web estático, sem backend e sem dependências, pronto para publicação na Vercel. Ainda não há monetização nem anúncios.
 
 Veja [o conceito](docs/CONCEITO_DO_JOGO.md) e [o roadmap](docs/ROADMAP.md).
