@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>After the Palace</title>
+    <meta name="description" content="A fictional strategy game about trust, suspicion and survival. Lead a resistance cell and decide who you can trust." />
+    <meta name="theme-color" content="#5a1322" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="topo">
+        <h1>After the Palace</h1>
+        <nav aria-label="Language"><a href="index.html" lang="pt-BR" style="color:inherit">Português</a></nav>
+        <p id="noite"></p>
+        <dl id="recursos"></dl>
+      </header>
+
+      <div class="mesa">
+        <section class="cidade" aria-label="City map">
+          <svg id="mapa" viewBox="0 0 600 440" role="group" aria-label="Districts"></svg>
+          <button type="button" id="invadir" data-acao="palacio"></button>
+        </section>
+        <section class="papel" id="painel" aria-live="polite"></section>
+      </div>
+
+      <section class="grupo" aria-labelledby="titulo-grupo">
+        <h2 id="titulo-grupo">Your group</h2>
+        <ul id="grupo"></ul>
+      </section>
+
+      <section class="base" aria-labelledby="titulo-base">
+        <h2 id="titulo-base">At the hideout</h2>
+        <div id="base"></div>
+      </section>
+
+      <footer>
+        <details>
+          <summary>How to play</summary>
+          <ul>
+            <li>Each night allows one action: a mission, investigating someone, moving the hideout or lying low. Purchases and donations do not take a night.</li>
+            <li>Missions leave clues on the map. The Hound follows the clues.</li>
+            <li>He learns. Repeating missions within five nights lowers your odds.</li>
+            <li>Someone may be a traitor, and the displayed odds do not account for it. One clue is not proof. Investigating someone is 80% accurate.</li>
+            <li>If the leader falls, the deputy takes command. If the deputy is the traitor, the game ends.</li>
+            <li>Your English game is saved separately in this browser.</li>
+          </ul>
+        </details>
+        <button type="button" data-acao="recomecar" id="recomecar">Restart game</button>
+        <p>Fiction. The country, characters and events are invented.</p>
+      </footer>
+    </main>
+    <script src="regras.en.js"></script>
+    <script src="game.en.js"></script>
+  </body>
+</html>
