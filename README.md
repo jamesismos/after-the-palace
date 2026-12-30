@@ -4,11 +4,11 @@ Jogo ficcional de estratégia e paranoia. Um país inventado virou ditadura e vo
 
 O projeto não retrata nem ensina ações reais contra pessoas, governos ou infraestrutura. Conflitos são abstraídos em sistemas narrativos e decisões de jogo, sem procedimentos reproduzíveis.
 
-**Use, copie e faça o seu.** O código é aberto e permissivo (MIT): jogue, estude, modifique, traduza, crie sua própria versão ou use as regras como base para outro jogo. Se fizer algo com ele, contribuição de volta é bem-vinda — mas não é obrigação.
+**Use, copie e faça o seu.** O código é aberto e permissivo (MIT): jogue, estude, modifique, traduza, crie sua própria versão ou use as regras como base para outro jogo. Se fizer algo com ele, contribuição de volta é bem-vinda, mas não é obrigação.
 
 ## Jogar
 
-Abra o jogo em [after-the-palace.vercel.app](https://after-the-palace.vercel.app) (português) ou [after-the-palace.vercel.app/en.html](https://after-the-palace.vercel.app/en.html) (English). Sem instalação, sem conta e sem dependências. As partidas em português e inglês são salvas separadamente neste navegador.
+Abra o jogo em [after-the-palace.vercel.app](https://after-the-palace.vercel.app) (português) ou [after-the-palace.vercel.app/en.html](https://after-the-palace.vercel.app/en.html) (English). Sem instalação e sem conta. As partidas em português e inglês são salvas separadamente neste navegador, quando o navegador permite guardar dados.
 
 ## A fantasia central
 
@@ -18,7 +18,7 @@ Abra o jogo em [after-the-palace.vercel.app](https://after-the-palace.vercel.app
 - **O traidor:** sorteado a cada partida. Só deixa indícios, e inocentes também parecem suspeitos.
 - **Sucessão:** se quem lidera cai, o vice assume e muda as regras do grupo. Se o vice for o traidor, acabou.
 
-Visual: quadro de investigação noir — mapa como quadro de evidências com legenda de pistas/esconderijo/Perdigueiro, relato da noite como dossiê em papel e fichas de suspeitos do grupo. Ver [docs/ENGLISH-NOIR.md](docs/ENGLISH-NOIR.md).
+Visual: quadro de investigação noir, com mapa como quadro de evidências com legenda de pistas/esconderijo/Perdigueiro, relato da noite como dossiê em papel e fichas de suspeitos do grupo. Ver [docs/ENGLISH-NOIR.md](docs/ENGLISH-NOIR.md).
 
 ## Rodar na sua máquina
 
@@ -63,7 +63,7 @@ Contribuição é bem-vinda de qualquer tamanho: corrigir um texto, balancear um
 3. Faça a mudança e rode os testes: `node --test testes/*.test.js`.
 4. Abra um pull request contando o que mudou e por quê.
 
-Não sabe por onde começar? Abra uma issue com a ideia, o bug ou a dúvida. Ideia solta também vale — não precisa chegar com código pronto.
+Não sabe por onde começar? Abra uma issue com a ideia, o bug ou a dúvida. Ideia solta também vale: não precisa chegar com código pronto.
 
 Dois cuidados para manter o jogo coerente:
 
@@ -78,4 +78,4 @@ DLC ainda não feito: você é o presidente, e uma nova resistência tenta derru
 
 ## Licença
 
-[MIT](LICENSE) — use, copie, modifique e distribua, inclusive comercialmente, mantendo o aviso de copyright. As fontes em `fontes/` seguem as licenças próprias delas (SIL Open Font License), incluídas na mesma pasta.
+[MIT](LICENSE): use, copie, modifique e distribua, inclusive comercialmente, mantendo o aviso de copyright. As fontes em `fontes/` seguem as licenças próprias delas (SIL Open Font License), incluídas na mesma pasta.
