@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>After the Palace</title>
     <meta name="description" content="A fictional strategy game about trust, suspicion and survival. Lead a resistance cell and decide who you can trust." />
-    <meta name="theme-color" content="#5a1322" />
+    <meta name="theme-color" content="#14100d" />
     <link rel="stylesheet" href="styles.css" />
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -19,23 +19,33 @@
         <nav aria-label="Language"><a href="index.html" lang="pt-BR" style="color:inherit">Português</a></nav>
         <p id="noite"></p>
         <dl id="recursos"></dl>
+        <p class="objetivo"><strong>Goal:</strong> raise your chance of retaking the palace — it starts at 1% — without being found by the Hound and without trusting the wrong person. A clue is not proof: someone in the group may be the traitor.</p>
       </header>
 
       <div class="mesa">
         <section class="cidade" aria-label="City map">
+          <div class="quadro-cabecalho">
+            <h2>Investigation board</h2>
+            <ul class="legenda" aria-label="Map legend">
+              <li><span class="marca marca-pista" aria-hidden="true"></span>Clues left behind</li>
+              <li><span class="marca marca-casa" aria-hidden="true"></span>Your hideout</li>
+              <li><span class="marca marca-cacador" aria-hidden="true"></span>The Hound</li>
+            </ul>
+          </div>
           <svg id="mapa" viewBox="0 0 600 440" role="group" aria-label="Districts"></svg>
           <button type="button" id="invadir" data-acao="palacio"></button>
         </section>
-        <section class="papel" id="painel" aria-live="polite"></section>
+        <section class="papel" id="painel" aria-live="polite" data-stamp="Open case"></section>
       </div>
 
       <section class="grupo" aria-labelledby="titulo-grupo">
-        <h2 id="titulo-grupo">Your group</h2>
+        <h2 id="titulo-grupo">Group dossiers</h2>
+        <p class="secao-dica">Select a dossier to review notes, appoint a deputy or investigate that person. A note is not proof.</p>
         <ul id="grupo"></ul>
       </section>
 
       <section class="base" aria-labelledby="titulo-base">
-        <h2 id="titulo-base">At the hideout</h2>
+        <h2 id="titulo-base">Hideout desk</h2>
         <div id="base"></div>
       </section>
 

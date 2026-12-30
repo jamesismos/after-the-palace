@@ -21,16 +21,20 @@ Você é o presidente. Uma nova resistência tenta derrubar você, com as tátic
 
 ## Jogar
 
-Abra o protótipo em [after-the-palace.vercel.app](https://after-the-palace.vercel.app). Sem instalação e sem dependências.
+Abra o protótipo em [after-the-palace.vercel.app](https://after-the-palace.vercel.app) (português) ou [after-the-palace.vercel.app/en.html](https://after-the-palace.vercel.app/en.html) (English). Sem instalação e sem dependências. As partidas em português e inglês são salvas separadamente neste navegador.
+
+Visual: quadro de investigação noir — mapa como quadro de evidências com legenda de pistas/esconderijo/Perdigueiro, relato da noite como dossiê em papel e fichas de suspeitos do grupo. Ver [docs/ENGLISH-NOIR.md](docs/ENGLISH-NOIR.md).
 
 ## Código
 
 - `regras.js`: todas as regras, sem tela. Roda no navegador e no Node.
-- `game.js`: desenha a tela e escuta os cliques.
-- `testes/`: `node --test testes/regras.test.js` valida as regras; `node testes/simulacao.js` joga milhares de partidas e mostra o equilíbrio.
+- `game.js` / `game.en.js`: desenha a tela e escuta os cliques (PT/EN).
+- `regras.en.js` / `en.html`: versão inglesa, com as mesmas regras numéricas.
+- `styles.css`: design investigação noir compartilhado pelos dois idiomas.
+- `testes/`: `node --test testes/*.test.js` valida regras, paridade PT/EN e estrutura do design; `node testes/simulacao.js` joga milhares de partidas e mostra o equilíbrio.
 
 ## Estado atual
 
-Campanha principal jogável do começo ao fim. O DLC ainda não começou.
+Campanha principal jogável do começo ao fim em português e inglês, com design investigação noir. O DLC ainda não começou.
 
 Veja [o conceito](docs/CONCEITO_DO_JOGO.md) e [o roadmap](docs/ROADMAP.md).

@@ -49,7 +49,7 @@
       }
       return `<clipPath id="c-${id}"><polygon points="${pts}"/></clipPath>
         <g class="bairro ${id}" data-bairro="${id}" role="button" tabindex="0"><polygon class="chao" points="${pts}"/>${casas}
-        <text x="${f.c[0]}" y="${f.c[1]}">${R.DISTRITOS[id].nome}</text><g class="pistas"></g></g>`;
+        <circle class="alfinete" cx="${f.c[0]}" cy="${f.c[1] - 30}" r="6"/><text x="${f.c[0]}" y="${f.c[1]}">${R.DISTRITOS[id].nome}</text><g class="pistas"></g></g>`;
     }).join("");
     $("#mapa").innerHTML = partes +
       `<g id="abrigo"><path d="M-17 14v-22L0-23 17-8v22z" fill="#ffd23f" stroke="#3c0b17" stroke-width="4"/><path d="M-5 14V1H5v13z" fill="#3c0b17"/></g>
@@ -60,6 +60,9 @@
     Object.keys(FORMAS).forEach((id) => {
       const g = $(`[data-bairro="${id}"]`), c = FORMAS[id].c, n = Math.min(e.pistas[id], 9);
       g.classList.toggle("escolhido", (tela.tipo === "bairro" || tela.tipo === "golpe") && tela.id === id);
+      g.classList.toggle("tem-pistas", e.pistas[id] > 0);
+      g.classList.toggle("esconderijo-aqui", e.esconderijo === id);
+      g.classList.toggle("cacador-aqui", !e.cacador.ferido && e.cacador.onde === id);
       let h = "";
       for (let i = 0; i < n; i++) h += `<circle class="pista" cx="${c[0] + (i - (n - 1) / 2) * 13}" cy="${c[1] + 16}" r="5.5"/>`;
       g.querySelector(".pistas").innerHTML = h;
@@ -75,7 +78,7 @@
 
   /* ---------- Painel ---------- */
 
-  const relato = () => e.relato.map((l) => `<p class="${l.tom}">${l.texto}</p>`).join("");
+  const relato = () => `<div class="relato">${e.relato.map((l) => `<p class="${l.tom}">${l.texto}</p>`).join("")}</div>`;
   const conta = (c) => `<ul class="conta">${c.fatores.map((f) => `<li><span>${f[0]}</span><span>${f[1] > 0 ? "+" : ""}${f[1]}</span></li>`).join("")}<li class="total"><span>Chance</span><span>${c.total}%</span></li></ul>`;
   const botao = (acao, titulo, extra = {}) => `<button type="button" data-acao="${acao}" ${extra.dados || ""} class="${extra.classe || ""}" ${extra.off ? "disabled" : ""}><b>${titulo}</b>${extra.sub ? `<small>${extra.sub}</small>` : ""}${extra.num ? `<span class="num">${extra.num}</span>` : ""}</button>`;
   const VOLTAR = '<button type="button" class="voltar" data-acao="voltar">Voltar</button>';
@@ -160,7 +163,7 @@
         ${botao("acusar", "Mandar embora", { dados: 'data-pena="expulsar"', sub: "Vai saber onde vocês dormem. Você não vai descobrir se tinha razão." })}
         ${botao("acusar", "Executar", { dados: 'data-pena="executar"', classe: "perigo", sub: "Você vai descobrir. Se errar, o grupo não perdoa." })}</div>${VOLTAR}`;
     }
-    return `<h2>${x.nome}</h2><p>${x.oficio}. ${atributos(id)}.</p><p>No comando: ${x.comando}</p>${id === e.lider ? "" : notas}
+    return `<p class="ficha-rotulo">Dossiê · anotações de campo</p><h2>${x.nome}</h2><p>${x.oficio}. ${atributos(id)}.</p><p>No comando: ${x.comando}</p>${id === e.lider ? "" : notas}
       ${pode ? `<div class="opcoes">${botao("vice", e.vice === id ? "Já é vice" : "Escolher como vice", { sub: "Assume se você cair.", off: e.vice === id })}
       ${botao("seguir", `Seguir ${x.nome} esta noite`, { sub: "Gasta a noite. Acerta em 80% das vezes." })}
       ${botao("abrirAcusar", "Acusar de traição", { classe: "perigo" })}</div>` : ""}${VOLTAR}`;
@@ -213,7 +216,7 @@
     $("#grupo").innerHTML = Object.keys(e.grupo).sort((a, b) => (b === e.lider) - (a === e.lider) || ordem[e.grupo[a].situacao] - ordem[e.grupo[b].situacao]).map((id) => {
       const h = humor(id), m = e.grupo[id], n = m.notas.length, some = ["morto", "fora"].includes(m.situacao);
       const papel = id === e.lider ? "No comando" : id === e.vice ? "Vice" : P(id).oficio;
-      return `<li><button type="button" data-acao="pessoa" data-id="${id}" class="${id === e.lider ? "lider" : ""} ${some ? "fora" : ""} ${tela.tipo === "pessoa" && tela.id === id ? "escolhida" : ""}" ${travado ? "disabled" : ""}><strong>${P(id).nome}</strong><small>${papel}</small><small class="${h[1] ? "alerta" : ""}">${h[0]}</small>${n && !some && id !== e.lider ? `<small class="alerta">${n} ${n === 1 ? "anotação" : "anotações"}</small>` : ""}</button></li>`;
+      return `<li><button type="button" data-acao="pessoa" data-id="${id}" class="ficha ${id === e.lider ? "lider" : ""} ${some ? "fora" : ""} ${tela.tipo === "pessoa" && tela.id === id ? "escolhida" : ""}" ${travado ? "disabled" : ""}><span class="ficha-foto" aria-hidden="true">${P(id).nome.slice(0, 1)}</span><strong>${P(id).nome}</strong><small>${papel}</small><small class="${h[1] ? "alerta" : ""}">${h[0]}</small>${n && !some && id !== e.lider ? `<small class="alerta selo-notas">${n} ${n === 1 ? "anotação" : "anotações"}</small>` : ""}</button></li>`;
     }).join("");
 
     const custo = R.custoArma(e);

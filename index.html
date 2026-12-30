@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>After the Palace</title>
     <meta name="description" content="Lidere a resistência contra uma ditadura fictícia. Assalte, recrute, desconfie e tente invadir o palácio. Se você morrer, o vice assume." />
-    <meta name="theme-color" content="#5a1322" />
+    <meta name="theme-color" content="#14100d" />
     <link rel="stylesheet" href="styles.css" />
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -19,23 +19,33 @@
         <nav aria-label="Idioma"><a href="en.html" lang="en" style="color:inherit">English</a></nav>
         <p id="noite"></p>
         <dl id="recursos"></dl>
+        <p class="objetivo"><strong>Objetivo:</strong> elevar a chance de invadir o palácio — ela começa em 1% — sem ser achado pelo Perdigueiro e sem confiar na pessoa errada. Indício não é prova: alguém do grupo pode ser o traidor.</p>
       </header>
 
       <div class="mesa">
         <section class="cidade" aria-label="Mapa da cidade">
+          <div class="quadro-cabecalho">
+            <h2>Quadro de investigação</h2>
+            <ul class="legenda" aria-label="Legenda do mapa">
+              <li><span class="marca marca-pista" aria-hidden="true"></span>Pistas deixadas</li>
+              <li><span class="marca marca-casa" aria-hidden="true"></span>Seu esconderijo</li>
+              <li><span class="marca marca-cacador" aria-hidden="true"></span>O Perdigueiro</li>
+            </ul>
+          </div>
           <svg id="mapa" viewBox="0 0 600 440" role="group" aria-label="Bairros"></svg>
           <button type="button" id="invadir" data-acao="palacio"></button>
         </section>
-        <section class="papel" id="painel" aria-live="polite"></section>
+        <section class="papel" id="painel" aria-live="polite" data-stamp="Caso aberto"></section>
       </div>
 
       <section class="grupo" aria-labelledby="titulo-grupo">
-        <h2 id="titulo-grupo">Seu grupo</h2>
+        <h2 id="titulo-grupo">Dossiês do grupo</h2>
+        <p class="secao-dica">Toque numa ficha para ver anotações, escolher o vice ou seguir a pessoa. Anotação não é prova.</p>
         <ul id="grupo"></ul>
       </section>
 
       <section class="base" aria-labelledby="titulo-base">
-        <h2 id="titulo-base">No esconderijo</h2>
+        <h2 id="titulo-base">Mesa do esconderijo</h2>
         <div id="base"></div>
       </section>
 
